@@ -59,9 +59,13 @@ NAME = re.compile(r"^(.*?)\s*\((\d{4})?\s*-?\s*(VJ[^-)]*?)\s*-\s*Luganda\)\s*$",
 
 def process(item):
     m = NAME.match(item["name"])
-    if not m: return {"skip": "name"}
-    title, vj = m.group(1).strip(), re.sub(r"\s+", " ", m.group(3)).strip()
-    vj = "VJ " + vj[2:].strip()
+    if m:
+        title, vj = m.group(1).strip(), "VJ " + re.sub(r"\s+", " ", m.group(3)).strip()[2:].strip()
+    else:  # looser layouts: "Tehran (VJ Junior - Luganda Translated)", "Money Heist - Luganda Translated VJ Junior"
+        v = re.search(r"\bVJ\s*-?\s*([A-Za-z][A-Za-z0-9]*(?: [A-Z][A-Za-z0-9]?)?)", item["name"], re.I)
+        if not v: return {"skip": "name"}
+        title = re.split(r"\s+\(|\s+-\s+", item["name"])[0].strip()
+        vj = "VJ " + v.group(1).strip()
     r = get(f"{SITE}downloadseries1.php?series_id={item['id']}")
     if not r: return {"skip": "page"}
     counts = {}
