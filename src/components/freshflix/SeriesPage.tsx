@@ -80,13 +80,13 @@ export function SeriesPage({ show }: { show: LugandaSeries }) {
         {show.vj && <p className="mt-3 text-sm text-muted-foreground">Luganda translation by <span className="text-foreground">{show.vj}</span></p>}
         <p className="mt-2 text-sm text-muted-foreground">{show.seasons.length} {show.seasons.length === 1 ? "season" : "seasons"} · {totalEpisodes(show)} episodes</p>
 
-        <div role="tablist" aria-label="Seasons" className="no-scrollbar mt-6 flex gap-2 overflow-x-auto pb-1">
+        {show.seasons.length > 1 && <div role="tablist" aria-label="Seasons" className="no-scrollbar mt-6 flex gap-2 overflow-x-auto pb-1">
           {show.seasons.map((s, i) => (
             <Button key={s.season} role="tab" aria-selected={i === seasonIndex} variant={i === seasonIndex ? "default" : "secondary"} size="sm" className="min-h-11 shrink-0" onClick={() => setSeasonIndex(i)}>
               Season {s.season}
             </Button>
           ))}
-        </div>
+        </div>}
         {season && (
           <ul aria-label={`Season ${season.season} episodes`} className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: season.episodes }, (_, k) => k + 1).map((ep) => {

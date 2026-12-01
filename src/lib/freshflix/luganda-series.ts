@@ -2,7 +2,8 @@ import rawSeries from "@/data/freshflix/luganda-series.json";
 import { normalizeMovieTitle } from "./luganda-movies";
 import type { MediaCardData } from "./movie-catalog";
 
-export type SeriesSeason = { season: number; episodes: number };
+/** `template` overrides the series template for this season; its `{n}` is the episode within the season. */
+export type SeriesSeason = { season: number; episodes: number; template?: string };
 export type LugandaSeries = {
   title: string;
   vj: string;
@@ -50,6 +51,8 @@ export function episodeNumber(entry: Pick<LugandaSeries, "seasons">, seasonIndex
 }
 
 export function episodeUrl(entry: Pick<LugandaSeries, "seasons" | "template">, seasonIndex: number, episode: number): string {
+  const own = entry.seasons[seasonIndex]?.template;
+  if (own) return own.replace("{n}", String(episode));
   return entry.template.replace("{n}", String(episodeNumber(entry, seasonIndex, episode)));
 }
 
