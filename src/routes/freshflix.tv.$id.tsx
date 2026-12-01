@@ -6,6 +6,8 @@ import { queryOptions, useQuery, useSuspenseQuery } from "@tanstack/react-query"
 import { getDetail } from "@/lib/freshflix/movie-api";
 import { DetailPage } from "@/components/freshflix/DetailPage";
 import { homeQuery } from "@/lib/freshflix/home-query";
+import { SeriesPage } from "@/components/freshflix/SeriesPage";
+import { findLocalSeries } from "@/lib/freshflix/luganda-series";
 
 const q = (id: string) =>
   queryOptions({
@@ -41,5 +43,7 @@ function Page() {
   const { id } = Route.useParams();
   const { data } = useSuspenseQuery(q(id));
   const { data: home } = useQuery(homeQuery);
+  const show = Number(id) < 0 ? findLocalSeries(Number(id)) : null;
+  if (show) return <SeriesPage show={show} />;
   return <DetailPage d={data} rows={home?.rows ?? []} />;
 }

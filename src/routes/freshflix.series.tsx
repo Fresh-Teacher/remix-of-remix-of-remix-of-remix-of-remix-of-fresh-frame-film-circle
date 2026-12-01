@@ -5,6 +5,7 @@ import { LandscapeCard } from "@/components/freshflix/LandscapeCard";
 import { listLugandaSeries, searchLugandaSeries, seriesCard } from "@/lib/freshflix/luganda-series";
 
 export const Route = createFileRoute("/freshflix/series")({
+  staticData: { sitemap: true },
   head: () => freshflixHead({
     path: "/freshflix/series",
     title: "Luganda Translated Series — FRESHFLIX",
