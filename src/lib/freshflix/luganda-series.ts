@@ -3,7 +3,7 @@ import { normalizeMovieTitle } from "./luganda-movies";
 import type { MediaCardData } from "./movie-catalog";
 
 /** `template` overrides the series template for this season; its `{n}` is the episode within the season. */
-export type SeriesSeason = { season: number; episodes: number; template?: string };
+export type SeriesSeason = { season: number; episodes: number; template?: string; urls?: string[]; label?: string };
 export type LugandaSeries = {
   title: string;
   vj: string;
@@ -51,7 +51,10 @@ export function episodeNumber(entry: Pick<LugandaSeries, "seasons">, seasonIndex
 }
 
 export function episodeUrl(entry: Pick<LugandaSeries, "seasons" | "template">, seasonIndex: number, episode: number): string {
-  const own = entry.seasons[seasonIndex]?.template;
+  const season = entry.seasons[seasonIndex];
+  if (!season || episode < 1 || episode > season.episodes) return "";
+  if (season.urls) return season.urls[episode - 1] ?? "";
+  const own = season.template;
   if (own) return own.replace("{n}", String(episode));
   return entry.template.replace("{n}", String(episodeNumber(entry, seasonIndex, episode)));
 }

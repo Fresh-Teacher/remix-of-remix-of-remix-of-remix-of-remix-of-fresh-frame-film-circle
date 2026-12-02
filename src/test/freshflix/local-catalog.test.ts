@@ -21,7 +21,8 @@ describe("Local-first movie browsing", () => {
     const first = await getHome();
     const more = await getHomeMore();
     expect(first.rows[0]?.items).toHaveLength(14);
-    expect(first.rows).toHaveLength(5);
+    expect(first.rows).toHaveLength(6);
+    expect(first.rows[1]?.items.every((item) => item.kind === "tv" && item.id < 0)).toBe(true);
     expect(more.rows.length).toBeGreaterThan(0);
     expect(first.hero).toBeNull(); // portrait-only local art never fills the landscape jumbotron
     expect(first.heroTrailer).toBeNull();
@@ -49,7 +50,7 @@ describe("Local-first movie browsing", () => {
     const first = await getHome();
     const more = await getHomeMore();
     expect(more.rows).toHaveLength(19);
-    expect(first.rows.map((row) => row.title)).toEqual([
+    expect(first.rows.filter((row) => row.items[0]?.kind !== "tv").map((row) => row.title)).toEqual([
       "Luganda Translated", "VJ Junior", "VJ Emmy", "VJ Muba", "VJ Ice P",
     ]);
     for (const [name, genreId] of GENRES) {

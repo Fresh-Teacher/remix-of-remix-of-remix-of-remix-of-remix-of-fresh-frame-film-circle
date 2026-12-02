@@ -1,5 +1,11 @@
 # Import roadmap
 
+# Series recovery
+
+- [x] Recover exact authorized links and source season membership across all 1,041 Luganda listings; 19,567 links extracted.
+- [x] Merge validated seasons into 990 series, retain stable series links, and verify Slow Horses' six seasons and live Season 2 playback on desktop plus phone navigation.
+- [ ] Verify the remaining 155 source seasons — blocked by missing exact links or failed source stream checks; retained in the separate link audit, not newly approved for playback.
+
 - [x] Confirm permission and inspect the GitHub repository safely.
 - [x] Record detected capabilities and migration requirements.
 - [x] Copy the app source, assets, export scripts, and required dependencies.
